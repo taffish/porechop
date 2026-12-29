@@ -1,23 +1,37 @@
-# porechop
+# Porechop
 
-TAFFISH tool app for [Porechop](https://github.com/rrwick/Porechop), an Oxford
-Nanopore adapter trimmer that can remove end adapters, split or discard reads
-with internal adapters, and perform barcode demultiplexing.
+Porechop trims adapters from Oxford Nanopore reads and can split reads that contain internal adapters.
 
-## Package Identity
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-- App name: `porechop`
-- Command: `taf-porechop`
-- TAFFISH version: `0.2.4-r1`
-- App kind: `tool`
-- Container image: `ghcr.io/taffish/porechop:0.2.4-r1`
-- Upstream: `rrwick/Porechop` tag `v0.2.4`
-- Runtime source: official GitHub tag archive and source-built C++ backend
-- Upstream runtime version: `0.2.4`
-- Upstream license: `GPL-3.0-or-later`
-- TAFFISH wrapper license: `Apache-2.0`
+**TAFFISH Tool** · `porechop` · `0.2.4-r1` · [Upstream](https://github.com/rrwick/Porechop) · [TAFFISH Hub](https://taffish.github.io/en/apps/porechop/0.2.4-r1/)
 
-## Upstream Maintenance Status
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
+
+## Installation
+
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
+
+```sh
+taf update
+taf install porechop 0.2.4-r1
+```
+
+## Quick Start
+
+Use `reads.fastq.gz` in a writable directory and keep the output name free of spaces and shell metacharacters.
+
+```sh
+taf-porechop-v0.2.4-r1 porechop  --input reads.fastq.gz  --output trimmed.fastq.gz  --threads 8
+```
+
+Look for the trimmed reads in `trimmed.fastq.gz`.
+
+## Usage
+
+### Upstream Maintenance Status
 
 The upstream README declared Porechop **officially unsupported** and
 "abandonware" in October 2018. Version `0.2.4` remains the newest official tag,
@@ -29,44 +43,6 @@ It does not claim that Porechop is the preferred adapter-trimming method for new
 ONT datasets. Confirm that the embedded adapter definitions and trimming
 thresholds match the sequencing kit and basecalling workflow before production
 use.
-
-## What Is Packaged
-
-- `porechop`: the upstream `porechop-runner.py` CLI from tag `v0.2.4`.
-- The compiled `cpp_functions.so` SeqAn alignment backend required through
-  Python `ctypes`.
-- The complete upstream Python modules and embedded adapter catalog.
-- Python 3, `gzip`, and `pigz`; Porechop invokes `pigz` or `gzip` for named
-  compressed output.
-- Upstream README, GPL license, build provenance and the vendored SeqAn
-  BSD-3-Clause notice.
-- Small official fixtures used by offline smoke tests.
-
-The source archive is pinned by SHA256:
-
-```text
-44b499157d933be43f702cec198d1d693dcb9276e3c545669be63c2612493299
-```
-
-The image uses the upstream-supported source-runner path (`make` followed by
-`porechop-runner.py`) instead of the obsolete custom `setup.py install` path.
-No Porechop source behavior is patched.
-
-## Scope
-
-The app exposes the complete upstream CLI, including:
-
-- automatic detection of embedded Nanopore adapter sets
-- end-adapter trimming
-- splitting reads at internal adapters
-- `--discard_middle` and `--no_split` alternatives
-- barcode demultiplexing with threshold and two-barcode controls
-- FASTA and FASTQ input/output
-- plain and gzip-compressed input/output
-- recursively loaded FASTQ directories and historical Albacore barcode layouts
-- adapter, alignment, trimming and splitting threshold controls
-
-## Usage
 
 Show upstream version and help:
 
@@ -110,7 +86,7 @@ Write uncompressed reads to stdout:
 taf-porechop porechop --input reads.fastq.gz --verbosity 0 > trimmed.fastq
 ```
 
-## Command Mode
+### Command Mode
 
 The app uses a thin TAFFISH command-mode wrapper:
 
@@ -133,7 +109,15 @@ taf-porechop -- --help
 taf-porechop -- --version
 ```
 
-## Inputs And Outputs
+### TAFFISH help
+
+```sh
+taf-porechop-v0.2.4-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/porechop/0.2.4-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
 
 Accepted input:
 
@@ -155,7 +139,79 @@ Output behavior:
 Porechop explicitly rejects bzip2 and zip input. It does not support modern
 compression formats such as zstd.
 
-## Runtime And Resource Boundaries
+## Technical Details
+
+Release: [v0.2.4-r1](https://github.com/taffish/porechop/tree/v0.2.4-r1) · [Package manifest](https://github.com/taffish/porechop/blob/585148602afb129295efef72d376609cec7493e4/taffish.toml) · Image: `ghcr.io/taffish/porechop:0.2.4-r1`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH tool app for [Porechop](https://github.com/rrwick/Porechop), an Oxford
+Nanopore adapter trimmer that can remove end adapters, split or discard reads
+with internal adapters, and perform barcode demultiplexing.
+
+</details>
+
+<details>
+<summary>Package Identity</summary>
+
+- App name: `porechop`
+- Command: `taf-porechop`
+- TAFFISH version: `0.2.4-r1`
+- App kind: `tool`
+- Container image: `ghcr.io/taffish/porechop:0.2.4-r1`
+- Upstream: `rrwick/Porechop` tag `v0.2.4`
+- Runtime source: official GitHub tag archive and source-built C++ backend
+- Upstream runtime version: `0.2.4`
+- Upstream license: `GPL-3.0-or-later`
+- TAFFISH wrapper license: `Apache-2.0`
+
+</details>
+
+<details>
+<summary>What Is Packaged</summary>
+
+- `porechop`: the upstream `porechop-runner.py` CLI from tag `v0.2.4`.
+- The compiled `cpp_functions.so` SeqAn alignment backend required through
+  Python `ctypes`.
+- The complete upstream Python modules and embedded adapter catalog.
+- Python 3, `gzip`, and `pigz`; Porechop invokes `pigz` or `gzip` for named
+  compressed output.
+- Upstream README, GPL license, build provenance and the vendored SeqAn
+  BSD-3-Clause notice.
+- Small official fixtures used by offline smoke tests.
+
+The source archive is pinned by SHA256:
+
+```text
+44b499157d933be43f702cec198d1d693dcb9276e3c545669be63c2612493299
+```
+
+The image uses the upstream-supported source-runner path (`make` followed by
+`porechop-runner.py`) instead of the obsolete custom `setup.py install` path.
+No Porechop source behavior is patched.
+
+</details>
+
+<details>
+<summary>Scope</summary>
+
+The app exposes the complete upstream CLI, including:
+
+- automatic detection of embedded Nanopore adapter sets
+- end-adapter trimming
+- splitting reads at internal adapters
+- `--discard_middle` and `--no_split` alternatives
+- barcode demultiplexing with threshold and two-barcode controls
+- FASTA and FASTQ input/output
+- plain and gzip-compressed input/output
+- recursively loaded FASTQ directories and historical Albacore barcode layouts
+- adapter, alignment, trimming and splitting threshold controls
+
+</details>
+
+<details>
+<summary>Runtime And Resource Boundaries</summary>
 
 Porechop reads the complete input collection into Python objects, so memory use
 scales with the full read set rather than only one streaming record. Its
@@ -176,7 +232,10 @@ which must be writable.
 Use a fresh barcode output directory. Existing same-named compressed bin files
 may be removed and replaced by the upstream program.
 
-## Known Scientific Boundaries
+</details>
+
+<details>
+<summary>Known Scientific Boundaries</summary>
 
 - The adapter catalog and kit assumptions are static and may not cover current
   ONT chemistry or basecaller behavior.
@@ -189,7 +248,10 @@ may be removed and replaced by the upstream program.
 The image does not bundle basecallers, FAST5/POD5 tooling, signal-space
 trimming, aligners, QC dashboards, Nanopolish, or community Porechop forks.
 
-## Platforms
+</details>
+
+<details>
+<summary>Platforms</summary>
 
 The C++ backend is built natively and the runtime is validated for:
 
@@ -198,7 +260,10 @@ The C++ backend is built natively and the runtime is validated for:
 
 The TAFFISH package publishes Linux container images only.
 
-## Testing
+</details>
+
+<details>
+<summary>Testing</summary>
 
 Offline smoke coverage checks:
 
@@ -225,7 +290,23 @@ stale test expectations rather than this packaging. This app keeps the final
 those three stale expected lists corrected, all 85 upstream tests pass on both
 `linux/amd64` and `linux/arm64`.
 
-## License And Citation
+</details>
+
+<details>
+<summary>Upstream Resources</summary>
+
+- Homepage: <https://github.com/rrwick/Porechop>
+- Packaged tag: <https://github.com/rrwick/Porechop/tree/v0.2.4>
+- Upstream manual: <https://github.com/rrwick/Porechop/blob/v0.2.4/README.md>
+- Source archive: <https://github.com/rrwick/Porechop/archive/refs/tags/v0.2.4.tar.gz>
+
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: GPL-3.0-or-later.
 
 TAFFISH packaging metadata and documentation are distributed under
 `Apache-2.0`.
@@ -243,9 +324,6 @@ Ryan Wick. Porechop: adapter trimmer for Oxford Nanopore reads.
 https://github.com/rrwick/Porechop
 ```
 
-## Upstream Resources
+### Citing TAFFISH
 
-- Homepage: <https://github.com/rrwick/Porechop>
-- Packaged tag: <https://github.com/rrwick/Porechop/tree/v0.2.4>
-- Upstream manual: <https://github.com/rrwick/Porechop/blob/v0.2.4/README.md>
-- Source archive: <https://github.com/rrwick/Porechop/archive/refs/tags/v0.2.4.tar.gz>
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
