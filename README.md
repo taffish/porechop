@@ -8,6 +8,10 @@ Porechop trims adapters from Oxford Nanopore reads and can split reads that cont
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+**Porechop 0.2.4** provides `porechop` for adapter trimming, read splitting and demultiplexing of Nanopore reads in plain or gzip-compressed FASTA or FASTQ. Upstream ended support in October 2018.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
